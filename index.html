@@ -53,6 +53,10 @@ canvas,#front{pointer-events:none}
 #dim{position:absolute;inset:0;background:#1c030a;opacity:0}
 #bell{touch-action:none!important;user-select:none;-webkit-user-select:none}
 #hero{pointer-events:none}#santa,#snowman,#tree,#gifts{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border-radius:40px}#santa:focus-visible,#snowman:focus-visible,#tree:focus-visible,#gifts:focus-visible{outline:3px solid #ffe2a0}
+.tm{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.45em .75em .5em;border-radius:99px;background:linear-gradient(#ffefc0,#e2ad48);color:#5c0c1b;font:600 var(--tm,16px)/1 "Cormorant Garamond",Georgia,serif;box-shadow:0 2px 8px #2a050c66,inset 0 0 0 1px #fff6d8;transition:opacity .4s;animation:tm 1.8s ease-in-out infinite}
+#tree .tm{top:44%;z-index:1}#santa .tm{top:calc(100% + 3px)}.rest .tm{opacity:0}
+@keyframes tm{50%{transform:translateX(-50%) scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.tm{animation:none}}
 #stop{position:absolute;transform:translateX(-50%);min-height:44px;padding:4px 18px;border:0;background:none;color:#6b0f20;font:600 18px/1 "Cormorant Garamond",Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}
 #orn>g{cursor:pointer}
 #bell:focus-visible{outline:3px solid #c8902f;outline-offset:4px;border-radius:16px}
@@ -137,7 +141,7 @@ canvas,#front{pointer-events:none}
 <path d="M-54-272Q0-290 54-272Q62-258 54-246Q0-264-54-246Q-62-258-54-272Z" fill="url(#fur)"/></g></g></g></g>
 <g id="bub" visibility="hidden"><path id="bubp" fill="#fff6e6"/><text id="bubt" font-size="46" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" fill="#6b0f20"></text></g></svg>
 <canvas id="cv" aria-hidden="true"></canvas>
-<button id="tree" aria-label="Christmas tree: change the lights"></button><button id="gifts" aria-label="Presents: open"></button><button id="snowman" aria-label="Snowman: say hello"></button><button id="santa" aria-label="Santa: say hello" hidden></button><button id="bell" aria-label="Christmas bell: ring it" ><svg viewBox="-110 -20 220 230" aria-hidden="true"><defs>
+<button id="tree" aria-label="Christmas tree: change the lights"><span class="tm">Touch me</span></button><button id="gifts" aria-label="Presents: open"></button><button id="snowman" aria-label="Snowman: say hello"></button><button id="santa" aria-label="Santa: say Merry Christmas" hidden><span class="tm">Touch me</span></button><button id="bell" aria-label="Christmas bell: ring it" ><svg viewBox="-110 -20 220 230" aria-hidden="true"><defs>
 <linearGradient id="bg1"><stop offset="0" stop-color="#8d5a1c"/><stop offset=".28" stop-color="#ffe9ad"/><stop offset=".5" stop-color="#e5b04a"/><stop offset="1" stop-color="#7c4a14"/></linearGradient></defs>
 <g id="swing"><g id="clap"><path d="M-4 120H4V180H-4Z" fill="#7c4a14"/><circle cy="186" r="17" fill="#b87a24"/><circle cx="-5" cy="181" r="5" fill="#ffe9ad"/></g>
 <path d="M0 22C-52 22-58 66-62 106C-65 136-76 150-90 164H90C76 150 65 136 62 106C58 66 52 22 0 22Z" fill="url(#bg1)"/>
@@ -205,7 +209,7 @@ const bs=[];const size=()=>{const w=innerWidth,h=innerHeight;D=Math.min(devicePi
  for(const i of['back','mid','front','hero'])$(i).setAttribute('viewBox',`${X} 0 ${W} ${H}`);
  for(const[k,v]of Object.entries({x:X,y:0,width:W,height:H})){$('bgr').setAttribute(k,v);$('bgp').setAttribute(k,v)}
  $('words').setAttribute('transform',`translate(0 ${wy})`);$('ground').setAttribute('transform',`translate(0 ${ex-14})`);
- const b=$('bell'),k=210*S;b.style.cssText=`left:${w/2}px;width:${k}px;top:${(1588+ex*.92)*S}px`;$('tree').style.cssText=`left:${w/2+(TX-300*TK-540)*S}px;top:${(1770+ex-1060*TK)*S}px;width:${600*TK*S}px;height:${1060*TK*S}px`;$('gifts').style.cssText=`left:${w/2+(46-540)*S}px;top:${(1786+ex-176)*S}px;width:${232*S}px;height:${190*S}px`;$('snowman').style.cssText=`left:${w/2+(MX-60*MS-540)*S}px;top:${(1782+ex-232*MS)*S}px;width:${120*MS*S}px;height:${236*MS*S}px`;$('santa').style.cssText=`left:${w/2+(SX-120-540)*S}px;top:${(1772+ex-350)*S}px;width:${250*S}px;height:${356*S}px`;$('stop').style.cssText=`left:${w/2}px;top:${(1588+ex*.92)*S+k*1.045+Math.max(4,14*S)-13}px`;$('hint').style.cssText=`font-size:${Math.max(16,46*S)}px;top:${k*1.045+Math.max(4,14*S)}px`;if(started&&!melted&&(w!==fw||h!==fh)&&!wiped)frost();if(still.matches)draw(T)};
+ const b=$('bell'),k=210*S;b.style.cssText=`left:${w/2}px;width:${k}px;top:${(1588+ex*.92)*S}px`;document.documentElement.style.setProperty('--tm',Math.max(13,Math.min(18,43*S))+'px');$('tree').style.cssText=`left:${w/2+(TX-300*TK-540)*S}px;top:${(1770+ex-1060*TK)*S}px;width:${600*TK*S}px;height:${1060*TK*S}px`;$('gifts').style.cssText=`left:${w/2+(46-540)*S}px;top:${(1786+ex-176)*S}px;width:${232*S}px;height:${190*S}px`;$('snowman').style.cssText=`left:${w/2+(MX-60*MS-540)*S}px;top:${(1782+ex-232*MS)*S}px;width:${120*MS*S}px;height:${236*MS*S}px`;$('santa').style.cssText=`left:${w/2+(SX-120-540)*S}px;top:${(1772+ex-350)*S}px;width:${250*S}px;height:${356*S}px`;$('stop').style.cssText=`left:${w/2}px;top:${(1588+ex*.92)*S+k*1.045+Math.max(4,14*S)-13}px`;$('hint').style.cssText=`font-size:${Math.max(16,46*S)}px;top:${k*1.045+Math.max(4,14*S)}px`;if(started&&!melted&&(w!==fw||h!==fh)&&!wiped)frost();if(still.matches)draw(T)};
 const fit=()=>{const t=$('title');t.setAttribute('font-size',190);const w=t.getComputedTextLength();if(w)t.setAttribute('font-size',190*Math.min(1.15,930/w))};
 
 const flakes=Array.from({length:290},()=>({x:R(),y:R(),z:R()**2,p:R(TAU)}));
@@ -355,9 +359,16 @@ const santa=t=>{extras(t);const sn=showTime();if(sn>=0&&sn<1)cheered=false;if(sn
  $('lan').setAttribute('transform',`rotate(${st?0:4*Math.sin(t*1.7)-sw} -92 -98)`);$('glow').setAttribute('opacity',(st?.9:.82+.18*Math.sin(t*7)*Math.sin(t*2.3)).toFixed(2));
  const v=t-saidAt;$('bub').setAttribute('visibility',v<saidFor&&said?'visible':'hidden');$('bub').setAttribute('opacity',Math.min(1,v*5,(saidFor-v)*4).toFixed(2))};
 const jingle=()=>{if(!audio())return;for(let i=0;i<3;i++){const t=ac.currentTime+.01+i*.27;[2637,3322,4186,5274,6272].forEach((f,k)=>{const o=ac.createOscillator(),q=ac.createGain();o.frequency.value=f*(1+i*.01);q.gain.setValueAtTime(.0001,t+k*.006);q.gain.linearRampToValueAtTime(.045/(k*.4+1),t+k*.006+.004);q.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(q).connect(master);o.start(t);o.stop(t+.3)})}};
-const giggle=()=>{if(came<0||!puffed)return;laugh=T;say(who?`Ho ho ho, ${who}!`:'Ho ho ho!',2.4);jingle();burst(SX,wyS()-230,22);if(still.matches){saidAt=T-.5;draw(T);setTimeout(()=>{said='';draw(T)},2400)}};
+/* Santa's voice: the device's own speech, set low and slow; the bubble shows the words if it has none */
+const synth=window.speechSynthesis;let voices=[],talk;const getVoices=()=>{voices=synth?.getVoices()||[]};getVoices();synth?.addEventListener?.('voiceschanged',getVoices);
+const speak=()=>{if(!synth||!window.SpeechSynthesisUtterance)return;const hi=/[\u0900-\u097F]/.test(who),n=who||'my dear friend';talk=new SpeechSynthesisUtterance(hi?`हो हो हो! मेरी क्रिसमस, ${n}!`:`Ho, ho, ho! ${n}! Merry Christmas, ${n}!`);
+ const L=v=>v.lang.replace('_','-').toLowerCase(),male=/\b(male|daniel|rishi|george|david|mark|ravi|prabhat|arthur|fred|aaron|gordon|hemant|madhur|ryan|guy)\b/i,pool=voices.filter(v=>L(v).startsWith(hi?'hi':'en'));
+ const v=pool.find(v=>male.test(v.name)&&L(v)==='en-in')||pool.find(v=>male.test(v.name)&&!/female/i.test(v.name))||pool.find(v=>L(v)==='en-in')||pool[0];if(v)talk.voice=v;talk.lang=v?v.lang:hi?'hi-IN':'en-IN';talk.pitch=.55;talk.rate=.86;talk.volume=1;
+ const duck=k=>{if(ac)master.gain.setTargetAtTime(k,ac.currentTime,.12)};const back=()=>duck(.85);talk.onstart=()=>{duck(.22);laugh=T};talk.onend=talk.onerror=back;setTimeout(back,9000);if(synth.speaking||synth.pending)synth.cancel();synth.speak(talk)};
+const rest=(id,ms)=>{const b=$(id);b.classList.add('rest');clearTimeout(b.tid);b.tid=setTimeout(()=>b.classList.remove('rest'),ms)};
+const giggle=()=>{if(came<0||!puffed)return;laugh=T;speak();say(who?`Ho ho ho! Merry Christmas, ${who}!`:'Ho ho ho! Merry Christmas!',4.6);jingle();rest('santa',6000);burst(SX,wyS()-230,22);if(still.matches){saidAt=T-.5;draw(T);setTimeout(()=>{said='';draw(T)},4600)}};
 $('santa').addEventListener('click',giggle);
-$('tree').addEventListener('click',()=>{if(came<0)return;lit=T;mode++;plink([67,71,74,79,83,86,91,95],.13,.11);if(still.matches)draw(T)});
+$('tree').addEventListener('click',()=>{if(came<0)return;lit=T;mode++;rest('tree',6000);plink([67,71,74,79,83,86,91,95],.13,.11);if(still.matches)draw(T)});
 $('gifts').addEventListener('click',()=>{if(came<0)return;plink([79,83,86,91],.07,.12);if(still.matches)return;for(let i=0;i<46&&sparks.length<310;i++)sparks.push([i%2?122:218,1786+ex-(i%2?135:100),(Math.random()-.5)*330,-240-Math.random()*330,T,.9+Math.random()*.9])});
 $('snowman').addEventListener('click',()=>{if(came<0||!audio())return;tip=T;burst(MX,1782+ex-190*MS,16);[72,76,79,84].forEach((m,i)=>{const t=ac.currentTime+.01+i*.09,o=ac.createOscillator(),q=ac.createGain();o.frequency.value=440*2**((m-57)/12);q.gain.setValueAtTime(.0001,t);q.gain.linearRampToValueAtTime(.13,t+.006);q.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(q).connect(master);o.start(t);o.stop(t+.75)})});
 
@@ -396,7 +407,7 @@ const drip=()=>{if(fc.isConnected)requestAnimationFrame(drip);for(let i=drips.le
 fc.addEventListener('pointerdown',e=>{fc.setPointerCapture(e.pointerId);prev=null;wipe(e.clientX,e.clientY)});fc.addEventListener('pointermove',e=>{if(e.buttons)wipe(e.clientX,e.clientY)});fc.addEventListener('pointerup',()=>{prev=null;audio()});
 $('melt').addEventListener('click',melt);
 
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){synth?.cancel();if(playing)stop()}});
 addEventListener('resize',size);size();frost();fit();document.fonts?.ready.then(fit);document.fonts?.load('190px "Pinyon Script"').then(()=>{fit();if(!wiped)frost()}).catch(()=>{});
 draw(T);
 {const start=()=>{last=performance.now();requestAnimationFrame(loop)};start();still.addEventListener('change',()=>still.matches?draw(T):start())}
