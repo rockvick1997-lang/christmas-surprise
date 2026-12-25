@@ -14,6 +14,8 @@ An interactive Christmas greeting that runs in any modern browser.
 - **Live scene:** the church clock and sky follow the viewer's own time, and the moon shows its current phase
 - **Santa:** flies in by sleigh, pops out of the snow, waves, follows the pointer with his eyes and laughs when touched
 - **Snowman and sleigh:** the snowman tips his hat, and a tiny sleigh crosses the moon inside the bauble
+- **Christmas tree:** its lights switch on branch by branch, follow the carol, and change colour when touched
+- **Living details:** chimney smoke, northern lights at night, presents that throw sparks, and a background that shifts with the pointer
 - **Fireworks:** they close the carol, then Santa wishes you a happy new year
 - **Ornaments:** each one plays a note
 
