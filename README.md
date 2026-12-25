@@ -1,1 +1,31 @@
-# christmas-surprise
+# Christmas Surprise
+
+An interactive Christmas greeting that runs in any modern browser.
+
+**[Open it](https://rockvick1997-lang.github.io/christmas-surprise/)**, turn your sound on, and wipe the glass.
+
+![A glass bauble holding a snowy village, above the words Merry Christmas](preview.jpg)
+
+## What it does
+
+- **Frosted window:** wipe it with a finger or mouse; water drips and the scene appears
+- **Bell:** a draggable pendulum with its own clapper, which rings when the two collide
+- **Snow lettering:** 2,300 particles gather into words and shapes while a carol plays
+- **Live scene:** the church clock and sky follow the viewer's own time, and the moon shows its current phase
+- **Ornaments:** each one plays a note
+
+Add a name to the address to personalise it: `/#Asha`, or `/#Mary-Ann` for two words.
+
+## How it is built
+
+One HTML file with no libraries and no network requests. HTML Canvas and SVG draw the scene, the Web Audio API generates every sound, and motion is reduced for people who ask their device for that.
+
+`android/` holds the source of a small WebView wrapper that shows the same page full-screen, offline, with no permissions. To build it, copy `index.html` to `android/assets/`.
+
+## Run it locally
+
+Open `index.html`, or run `python3 -m http.server 8000` and visit <http://localhost:8000>.
+
+## Credits
+
+AI-assisted. The carol is the traditional "We Wish You a Merry Christmas". Fonts: Pinyon Script and Cormorant Garamond, under the SIL Open Font License.
