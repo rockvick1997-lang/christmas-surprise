@@ -12,8 +12,8 @@ An interactive Christmas greeting that runs in any modern browser.
 - **Bell:** a draggable pendulum with its own clapper, which rings when the two collide
 - **Snow lettering:** 2,300 particles gather into words and shapes while a carol plays
 - **Live scene:** the church clock and sky follow the viewer's own time, and the moon shows its current phase
-- **Santa:** flies in by sleigh, pops out of the snow, waves, follows the pointer with his eyes and, when touched, calls out the name from the address and says Merry Christmas aloud
-- **Santa's voice:** a recorded clip for each of several hundred names (AI-generated with the Apache-licensed Kokoro model, not a real person's voice); any other name is spoken by the device between a recorded laugh and wish
+- **Santa:** flies in by sleigh, pops out of the snow, waves, follows the pointer with his eyes and, when touched, laughs and says Merry Christmas aloud
+- **Santa's voice:** one recorded line, AI-generated with the Apache-licensed Kokoro model, not a real person's voice
 - **Snowman and sleigh:** the snowman tips his hat, and a tiny sleigh crosses the moon inside the bauble
 - **Christmas tree:** its lights switch on branch by branch, follow the carol, and change colour when touched
 - **Living details:** chimney smoke, northern lights at night, presents that throw sparks, and a background that shifts with the pointer
