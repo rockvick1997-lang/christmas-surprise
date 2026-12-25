@@ -10,6 +10,6 @@ textarea{width:100%;font:22px/1.35 Georgia,serif;padding:14px;border:1px solid #
 <div id="url" aria-live="polite"></div><a class="b" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="b o" id="copy">Copy link</button><a class="b o" id="see" target="_blank" rel="noopener">See it first</a></main>
 <script>const $=i=>document.getElementById(i),base=new URL('./',location.href).href;
 /* no spaces, so chat apps keep the whole link tappable */
-const link=()=>{const t=$('n').value.trim().replace(/\s+/g,'-').replace(/^[-,&]+|[-,&.]+$/g,'');return base+(t?'#'+encodeURIComponent(t).replace(/%2C/g,',').replace(/%26/g,'&').replace(/'/g,'%27'):'')};
+const link=()=>{const t=$('n').value.trim().replace(/^#+/,'').replace(/,\s*#+\s*/g,', ').replace(/\s*#+\s*/g,' & ').replace(/\s+/g,'-').replace(/^[-,&]+|[-,&.]+$/g,'');return base+(t?'#'+encodeURIComponent(t).replace(/%2C/g,',').replace(/%26/g,'&').replace(/'/g,'%27'):'')};
 const up=()=>{const u=link();$('url').textContent=decodeURI(u);$('see').href=u;$('wa').href='https://wa.me/?text='+encodeURIComponent('Merry Christmas! 🎄 I made something for you. Turn your sound on, wipe the glass, then touch Santa, the tree and the bell. 🔔\n'+u)};
 $('n').oninput=up;up();$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText(link());b.textContent='Copied'}catch{getSelection().selectAllChildren($('url'));b.textContent='Press and hold the link to copy'}setTimeout(()=>b.textContent='Copy link',2200)}</script></body></html>

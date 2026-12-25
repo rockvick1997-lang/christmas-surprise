@@ -282,7 +282,7 @@ og.forEach((e,i)=>e.addEventListener('pointerdown',()=>{if(!audio())return;hit[i
 /* Name from the link: page-address#Asha */
 /* Names come from the address: #Rahul, #Mary-Ann, or several: #Col-Vikas,-Maam-&-Samarth */
 const nameOf=()=>{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch{h=h.replace(/%20/g,' ')}
- return h.replace(/['`´‘]/g,'’').replace(/[-_+\s]+/g,' ').replace(/\s*&\s*/g,' & ').replace(/\s*,\s*/g,', ').replace(/^[\s,&.]+|[\s,&]+$/g,'').slice(0,60).trim().replace(/(^| )(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Maam|Mam)\b(?!’)/g,'Ma’am').replace(/ And /g,' and ')};
+ return h.replace(/['`´‘]/g,'’').replace(/[-_+\s]+/g,' ').replace(/,\s*#+\s*/g,', ').replace(/\s*#+\s*/g,' & ').replace(/(\s*&\s*)+/g,' & ').replace(/\s*,\s*/g,', ').replace(/^[\s,&.]+|[\s,&]+$/g,'').slice(0,60).trim().replace(/(^| )(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Maam|Mam)\b(?!’)/g,'Ma’am').replace(/ And /g,' and ')};
 /* Splits a long name into balanced lines, best after a comma or before "&" */
 const nameLines=(s,max=13)=>{const w=s.split(' ');if(s.length<=max||w.length<2)return[s];let best=null,bc=1e9;const n=w.length;
  for(let m=0;m<1<<Math.min(n-1,11);m++){const L=[[w[0]]];let c=0;for(let i=1;i<n;i++)if(m>>(i-1)&1){L.push([w[i]]);c+=w[i-1].endsWith(',')?0:w[i]==='&'?3:w[i-1]==='&'?9:4}else L[L.length-1].push(w[i]);if(L.length>4)continue;const t=L.map(x=>x.join(' ')),k=Math.max(...t.map(x=>x.length));c+=Math.max(k,9)*1.3+L.length*6;if(c<bc){bc=c;best=t}}return best};
