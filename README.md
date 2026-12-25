@@ -25,7 +25,9 @@ Add a name to the address to personalise it: `/#Asha`, or `/#Mary-Ann` for two w
 
 ## How it is built
 
-One HTML file with no libraries and no network requests. HTML Canvas and SVG draw the scene, the Web Audio API generates every sound, and motion is reduced for people who ask their device for that.
+One HTML file with no libraries; the fonts and Santa's recorded line are embedded in it. HTML Canvas and SVG draw the scene, the Web Audio API generates the carol, bell and effects, and motion is reduced for people who ask their device for that.
+
+**Visit counts:** the live page sends anonymous totals to [GoatCounter](https://www.goatcounter.com) (opened, wiped the glass, touched Santa, rang the bell). It sets no cookies and never sends the names in the address. If you publish your own copy, change or empty `COUNTER` in `index.html`.
 
 `android/` holds the source of a small WebView wrapper that shows the same page full-screen, offline, with no permissions. To build it, copy `index.html` to `android/assets/`.
 
@@ -35,4 +37,4 @@ Open `index.html`, or run `python3 -m http.server 8000` and visit <http://localh
 
 ## Credits
 
-AI-assisted. The carol is the traditional "We Wish You a Merry Christmas". Fonts: Pinyon Script and Cormorant Garamond, under the SIL Open Font License.
+AI-assisted. The carol is the traditional "We Wish You a Merry Christmas". Fonts: Pinyon Script, Cormorant Garamond, Great Vibes and Cinzel, under the SIL Open Font License.
