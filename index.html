@@ -256,7 +256,7 @@ const audio=()=>{if(!ac){const A=window.AudioContext||window.webkitAudioContext;
 const strike=v=>{if(!ac)return;const q=ac.createGain();q.gain.value=v;q.connect(master);const t=ac.currentTime+.005;[[.5,.25,3],[1,.5,2.6],[1.19,.2,1.8],[1.5,.16,1.4],[2,.3,1.2],[2.74,.14,.8],[4.07,.08,.4]].forEach(([k,a,l])=>{const o=ac.createOscillator(),e=ac.createGain();o.frequency.value=784*k;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(a*.24,t+.004);e.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(e).connect(q);o.start(t);o.stop(t+l+.05)})};
 const LEN=tune.reduce((a,n)=>a+n[1],0)*BEAT,starts=[];{let b=0;for(const[m,d]of tune){starts.push([m,b*BEAT]);b+=d}}
 const stop=()=>{clearTimeout(endT);if(carol){carol.gain.setTargetAtTime(0,ac.currentTime,.12);const c=carol;setTimeout(()=>c.disconnect(),900);carol=null}playing=false;$('stop').hidden=true;$('hint').hidden=false};
-const begin=()=>{if(playing||!audio())return;playing=true;carol=ac.createGain();carol.connect(master);t0=ac.currentTime+1.1;score(ac,t0,carol);if(!still.matches)booms(t0,carol);endT=setTimeout(stop,(LEN+(still.matches?2.6:7))*1000);$('hint').hidden=true;$('stop').hidden=false;swirl();plan()};
+const begin=()=>{if(playing||!audio())return;count('rang-bell','Rang the bell');playing=true;carol=ac.createGain();carol.connect(master);t0=ac.currentTime+1.1;score(ac,t0,carol);if(!still.matches)booms(t0,carol);endT=setTimeout(stop,(LEN+(still.matches?2.6:7))*1000);$('hint').hidden=true;$('stop').hidden=false;swirl();plan()};
 $('stop').addEventListener('click',stop);
 const showTime=()=>playing&&!still.matches?Math.max(0,ac.currentTime-t0):-1;
 const flare=i=>{let v=0;const n=showTime();for(const[m,s]of starts){const d=n-s;if(d>=0&&d<.9&&(i*5+m)%7<2)v=Math.max(v,Math.exp(-d*4.5))}return v};
@@ -281,12 +281,14 @@ og.forEach((e,i)=>e.addEventListener('pointerdown',()=>{if(!audio())return;hit[i
 
 /* Name from the link: page-address#Asha */
 /* Names come from the address: #Rahul, #Mary-Ann, or several: #Col-Vikas,-Maam-&-Samarth */
+/* Anonymous totals (GoatCounter, no cookies). Each step is counted once a visit; the names in the address are never sent */
+const COUNTER='';const counted={};const count=(p,t,ev=true)=>{if(!COUNTER||counted[p]||location.protocol!=='https:')return;counted[p]=1;const i=new Image();i.referrerPolicy='no-referrer';i.src=`https://${COUNTER}.goatcounter.com/count?p=${encodeURIComponent(p)}&t=${encodeURIComponent(t)}${ev?'&e=true':''}&rnd=${Math.random().toString(36).slice(2,8)}`};
 const nameOf=()=>{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch{h=h.replace(/%20/g,' ')}
  return h.replace(/['`´‘]/g,'’').replace(/[-_+\s]+/g,' ').replace(/,\s*#+\s*/g,', ').replace(/\s*#+\s*/g,' & ').replace(/(\s*&\s*)+/g,' & ').replace(/\s*,\s*/g,', ').replace(/^[\s,&.]+|[\s,&]+$/g,'').slice(0,60).trim().replace(/(^| )(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Maam|Mam)\b(?!’)/g,'Ma’am').replace(/ And /g,' and ')};
 /* Splits a long name into balanced lines, best after a comma or before "&" */
 const nameLines=(s,max=13)=>{const w=s.split(' ');if(s.length<=max||w.length<2)return[s];let best=null,bc=1e9;const n=w.length;
  for(let m=0;m<1<<Math.min(n-1,11);m++){const L=[[w[0]]];let c=0;for(let i=1;i<n;i++)if(m>>(i-1)&1){L.push([w[i]]);c+=w[i-1].endsWith(',')?0:w[i]==='&'?3:w[i-1]==='&'?9:4}else L[L.length-1].push(w[i]);if(L.length>4)continue;const t=L.map(x=>x.join(' ')),k=Math.max(...t.map(x=>x.length));c+=Math.max(k,9)*1.3+L.length*6;if(c<bc){bc=c;best=t}}return best};
-let who=nameOf();addEventListener('hashchange',()=>{who=nameOf();if(!wiped)frost()});
+count('/christmas','Opened the greeting',false);let who=nameOf();addEventListener('hashchange',()=>{who=nameOf();if(!wiped)frost()});
 
 /* Snow that gathers into words and shapes, in step with the carol */
 const N=2300,seedP=Array.from({length:N},()=>[R(),R(),R(),R()]);let steps=[];
@@ -373,7 +375,7 @@ const hush=()=>{turn++;try{voiceSrc?.stop()}catch{}voiceSrc=null;duck(.85)};
 const speak=async()=>{hush();const me=turn;if(!audio())return;if(!lineBuf)lineBuf=await new Promise(r=>ac.decodeAudioData(Uint8Array.from(atob(line),c=>c.charCodeAt(0)).buffer,r,()=>r(null)));if(!lineBuf||me!==turn)return;
  const o=ac.createBufferSource(),q=ac.createGain();q.gain.value=1.1;o.buffer=lineBuf;o.connect(q).connect(ac.destination);voiceSrc=o;duck(.2);laugh=T;for(const w of[1300,2500])setTimeout(()=>{if(me===turn)laugh=T},w);o.onended=()=>{if(me===turn)duck(.85)};o.start()};
 const rest=(id,ms)=>{const b=$(id);b.classList.add('rest');clearTimeout(b.tid);b.tid=setTimeout(()=>b.classList.remove('rest'),ms)};
-const giggle=()=>{if(came<0||!puffed)return;laugh=T;speak();say('Ha ha ha! Merry Christmas!',4.6);jingle();rest('santa',5200);burst(SX,wyS()-230,22);if(still.matches){saidAt=T-.5;draw(T);setTimeout(()=>{said='';draw(T)},4600)}};
+const giggle=()=>{if(came<0||!puffed)return;count('touched-santa','Touched Santa');laugh=T;speak();say('Ha ha ha! Merry Christmas!',4.6);jingle();rest('santa',5200);burst(SX,wyS()-230,22);if(still.matches){saidAt=T-.5;draw(T);setTimeout(()=>{said='';draw(T)},4600)}};
 $('santa').addEventListener('click',giggle);
 $('tree').addEventListener('click',()=>{if(came<0)return;lit=T;mode++;rest('tree',6000);plink([67,71,74,79,83,86,91,95],.13,.11);if(still.matches)draw(T)});
 $('gifts').addEventListener('click',()=>{if(came<0)return;plink([79,83,86,91],.07,.12);if(still.matches)return;for(let i=0;i<46&&sparks.length<310;i++)sparks.push([i%2?122:218,1786+ex-(i%2?135:100),(Math.random()-.5)*330,-240-Math.random()*330,T,.9+Math.random()*.9])});
@@ -416,7 +418,7 @@ const wipe=(x,y)=>{const r=Math.max(30,Math.min(fw,fh)*.095),p=prev||[x,y],n=Mat
   for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)cells.add(((u+a*r*.6)/cw|0)+','+((v+b*r*.6)/cw|0));
   if(!still.matches&&Math.random()<.05&&drips.length<16)drips.push([u+(Math.random()-.5)*r*1.4,v+r*.8,20+Math.random()*50,1.6+Math.random()*2.4,60+Math.random()*180])}
  prev=[x,y];wiped=1;if(cells.size*cw*cw>fw*fh*.42)melt()};
-const melt=()=>{if(melted)return;melted=true;wiped=1;fc.classList.add('gone');$('melt').remove();came=T;if(still.matches)draw(T);setTimeout(()=>fc.remove(),1800);swirl()};
+const melt=()=>{if(melted)return;melted=true;count('wiped-glass','Wiped the glass');wiped=1;fc.classList.add('gone');$('melt').remove();came=T;if(still.matches)draw(T);setTimeout(()=>fc.remove(),1800);swirl()};
 const drip=()=>{if(fc.isConnected)requestAnimationFrame(drip);for(let i=drips.length;i--;){const d=drips[i],s=d[2]/60*(.5+Math.random());q.fillStyle='#000';q.beginPath();q.arc(d[0]+=(Math.random()-.5)*.7,d[1]+=s,d[3],0,TAU);q.fill();if((d[4]-=s)<0)drips.splice(i,1)}};requestAnimationFrame(drip);
 fc.addEventListener('pointerdown',e=>{fc.setPointerCapture(e.pointerId);prev=null;wipe(e.clientX,e.clientY)});fc.addEventListener('pointermove',e=>{if(e.buttons)wipe(e.clientX,e.clientY)});fc.addEventListener('pointerup',()=>{prev=null;audio()});
 $('melt').addEventListener('click',melt);
