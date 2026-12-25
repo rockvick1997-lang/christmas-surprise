@@ -282,7 +282,7 @@ og.forEach((e,i)=>e.addEventListener('pointerdown',()=>{if(!audio())return;hit[i
 /* Name from the link: page-address#Asha */
 /* Names come from the address: #Rahul, #Mary-Ann, or several: #Col-Vikas,-Maam-&-Samarth */
 /* Anonymous totals (GoatCounter, no cookies). Each step is counted once a visit; the names in the address are never sent */
-const COUNTER='';const counted={};const count=(p,t,ev=true)=>{if(!COUNTER||counted[p]||location.protocol!=='https:')return;counted[p]=1;const i=new Image();i.referrerPolicy='no-referrer';i.src=`https://${COUNTER}.goatcounter.com/count?p=${encodeURIComponent(p)}&t=${encodeURIComponent(t)}${ev?'&e=true':''}&rnd=${Math.random().toString(36).slice(2,8)}`};
+const COUNTER='rockvick';const counted={};const count=(p,t,ev=true)=>{if(!COUNTER||counted[p]||location.protocol!=='https:')return;counted[p]=1;const i=new Image();i.referrerPolicy='no-referrer';i.src=`https://${COUNTER}.goatcounter.com/count?p=${encodeURIComponent(p)}&t=${encodeURIComponent(t)}${ev?'&e=true':''}&rnd=${Math.random().toString(36).slice(2,8)}`};
 const nameOf=()=>{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch{h=h.replace(/%20/g,' ')}
  return h.replace(/['`´‘]/g,'’').replace(/[-_+\s]+/g,' ').replace(/,\s*#+\s*/g,', ').replace(/\s*#+\s*/g,' & ').replace(/(\s*&\s*)+/g,' & ').replace(/\s*,\s*/g,', ').replace(/^[\s,&.]+|[\s,&]+$/g,'').slice(0,60).trim().replace(/(^| )(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Maam|Mam)\b(?!’)/g,'Ma’am').replace(/ And /g,' and ')};
 /* Splits a long name into balanced lines, best after a comma or before "&" */
