@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Make a Christmas link</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#8d1428,#3d0711);color:#fff1d8;font:18px/1.5 Georgia,serif;display:grid;place-items:center;padding:24px}
+main{width:100%;max-width:440px}h1{font-size:30px;line-height:1.2;margin:0 0 8px;color:#f3cf86;font-weight:400}p{margin:0 0 20px}label{display:block;margin-bottom:6px}
+textarea{width:100%;font:22px/1.35 Georgia,serif;padding:14px;border:1px solid #f3cf86;border-radius:12px;background:#fffaf0;color:#4a0a16;resize:vertical}
+#url{overflow-wrap:anywhere;background:#2a050c;border-radius:12px;padding:12px 14px;margin:16px 0;font:15px/1.5 ui-monospace,monospace}
+.b{display:block;width:100%;min-height:52px;padding:13px;margin-top:10px;border:0;border-radius:99px;text-align:center;text-decoration:none;font:600 18px/1.4 Georgia,serif;cursor:pointer;background:linear-gradient(#ffefc0,#e2ad48);color:#5c0c1b}.b.o{background:none;color:#fff1d8;box-shadow:inset 0 0 0 1px #f3cf86}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}</style></head><body><main>
+<h1>Make a Christmas link</h1><p>Type the names the way you want them on the glass.</p>
+<label for="n">Names</label><textarea id="n" rows="2" maxlength="60" placeholder="Col Vikas, Ma’am &amp; Samarth"></textarea>
+<div id="url" aria-live="polite"></div><a class="b" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="b o" id="copy">Copy link</button><a class="b o" id="see" target="_blank" rel="noopener">See it first</a></main>
+<script>const $=i=>document.getElementById(i),base=new URL('./',location.href).href;
+/* no spaces, so chat apps keep the whole link tappable */
+const link=()=>{const t=$('n').value.trim().replace(/\s+/g,'-').replace(/^[-,&]+|[-,&.]+$/g,'');return base+(t?'#'+encodeURIComponent(t).replace(/%2C/g,',').replace(/%26/g,'&').replace(/'/g,'%27'):'')};
+const up=()=>{const u=link();$('url').textContent=decodeURI(u);$('see').href=u;$('wa').href='https://wa.me/?text='+encodeURIComponent('Merry Christmas! 🎄 I made something for you. Turn your sound on, wipe the glass, then touch Santa, the tree and the bell. 🔔\n'+u)};
+$('n').oninput=up;up();$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText(link());b.textContent='Copied'}catch{getSelection().selectAllChildren($('url'));b.textContent='Press and hold the link to copy'}setTimeout(()=>b.textContent='Copy link',2200)}</script></body></html>

@@ -14,6 +14,7 @@ An interactive Christmas greeting that runs in any modern browser.
 - **Live scene:** the church clock and sky follow the viewer's own time, and the moon shows its current phase
 - **Santa:** flies in by sleigh, pops out of the snow, waves, follows the pointer with his eyes and, when touched, laughs and says Merry Christmas aloud
 - **Santa's voice:** a real recording, cleaned up and deepened with pitch and formant shifting, warmth and a little room echo
+- **Names:** put them after `#` in the address (`#Rahul`, or `#Col-Vikas,-Maam-&-Samarth`); they appear in gold script on the frosted glass and again in the snow. `names.html` makes the link for you
 - **Snowman and sleigh:** the snowman tips his hat, and a tiny sleigh crosses the moon inside the bauble
 - **Christmas tree:** its lights switch on branch by branch, follow the carol, and change colour when touched
 - **Living details:** chimney smoke, northern lights at night, presents that throw sparks, and a background that shifts with the pointer
