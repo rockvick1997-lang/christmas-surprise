@@ -27,3 +27,7 @@ An interactive New Year greeting with an astrologer, for iPhone, Android and com
 ## Credits
 
 Built by [@rockvick1997-lang](https://github.com/rockvick1997-lang), AI-assisted. The spoken lines use a computer-made voice (Kokoro, Apache 2.0). Planet calculations use Astronomy Engine (MIT, see `THIRD-PARTY.txt`). Fonts: Rozha One, Mukta and Great Vibes (SIL Open Font License). Tune: "Auld Lang Syne", traditional.
+
+## Permission
+
+You are welcome to open the greeting and share its link. Please do not copy or reuse the code: all rights reserved, see [LICENSE](LICENSE).
