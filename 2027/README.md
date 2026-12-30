@@ -8,6 +8,7 @@ An interactive New Year greeting with an astrologer, for iPhone, Android and com
 
 ## What it does
 
+- Opens with a welcome by name from the AI Baba, on screen, and a spoken new year greeting
 - Asks for a name, date of birth and time of birth, then turns a brass zodiac wheel to the sky of that moment
 - Places nine grahas on the wheel and finds the Moon sign (rashi) and birth star (nakshatra)
 - Looks back first: the weekday and moon of the birth, then up to three dated periods found from the past movements of Saturn, Jupiter and Rahu, each answered with "Yes, I remember" or "Not really"
