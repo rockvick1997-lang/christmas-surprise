@@ -4,6 +4,8 @@ An interactive Christmas greeting that runs in any modern browser.
 
 **[Open it](https://rockvick1997-lang.github.io/christmas-surprise/)**, turn your sound on, and wipe the glass.
 
+There is a New Year one too: **[Your 2027, from the stars](https://rockvick1997-lang.github.io/christmas-surprise/2027/)** ([how it works](2027/README.md)).
+
 ![Santa, a snowman and a golden bell under a glass bauble that holds a snowy village](preview.jpg)
 
 ## What it does
