@@ -10,6 +10,7 @@ An interactive New Year greeting with an astrologer, for iPhone, Android and com
 
 - Asks for a name, date of birth and time of birth, then turns a brass zodiac wheel to the sky of that moment
 - Places nine grahas on the wheel and finds the Moon sign (rashi) and birth star (nakshatra)
+- Looks back first: the weekday and moon of the birth, then up to three dated periods found from the past movements of Saturn, Jupiter and Rahu, each answered with "Yes, I remember" or "Not really"
 - Wishes a happy new year in gold dust and fireworks, with a live countdown
 - Opens a 2027 reading on palm leaves: work, money, love, peace of mind and a month-by-month strip
 - Saves the reading as a picture, and makes a named link to send on WhatsApp
